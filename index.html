@@ -1,0 +1,23 @@
+<h1 id="shop"></h1>
+
+<form method="POST" action="/names">
+  <input name="name">
+  <button>Sign</button>
+</form>
+
+<ul id="list"></ul>
+
+<form method="POST" action="/clear">
+  <button>Clear all</button>
+</form>
+
+<script>
+  fetch("/names")
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById("shop").textContent = data.shop;
+      for (const name of data.names) {
+        document.getElementById("list").innerHTML += "<li>" + name + "</li>";
+      }
+    });
+</script>
