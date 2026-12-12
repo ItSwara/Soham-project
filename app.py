@@ -4,8 +4,7 @@ import sqlite3
 app = Flask(__name__)
 
 SHOP_NAME = "Soham's Shop"   # constant
-MAX_NAMES = 5                # constant: the guestbook holds 5 names at most
-
+MAX_COUNTS = 10
 db = sqlite3.connect("shop.db", check_same_thread=False)
 db.execute("CREATE TABLE IF NOT EXISTS names (name TEXT)")
 
@@ -23,9 +22,6 @@ def get_names():
 # POST: save a new name
 @app.route("/names", methods=["POST"])
 def add_name():
-    count = db.execute("SELECT COUNT(*) FROM names").fetchone()[0]
-    if count >= MAX_NAMES:
-        return "Guestbook is full!"
     db.execute("INSERT INTO names VALUES (?)", (request.form["name"],))
     db.commit()
     return redirect("/")
